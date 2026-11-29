@@ -24,9 +24,9 @@ class CorsMiddleware:
             response = HttpResponse(status=204)
         else:
             response = self.get_response(request)
-        if origin in settings.FRONTEND_ORIGINS:
+        if origin in settings.CORS_ALLOWED_ORIGINS:
             response['Access-Control-Allow-Origin'] = origin
-            response['Access-Control-Allow-Credentials'] = 'true'
+            response['Access-Control-Allow-Credentials'] = str(settings.CORS_ALLOW_CREDENTIALS).lower()
             response['Access-Control-Allow-Headers'] = 'Content-Type, X-CSRFToken'
             response['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'
             from django.utils.cache import patch_vary_headers

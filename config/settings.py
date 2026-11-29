@@ -42,16 +42,20 @@ if not DEBUG and not os.environ.get('DJANGO_SECRET_KEY'):
 _required_hosts = ['localhost', '127.0.0.1', 'testserver', 'frio-agro-online.onrender.com']
 _configured_hosts = [host.strip() for host in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if host.strip()]
 ALLOWED_HOSTS = list(dict.fromkeys(_required_hosts + _configured_hosts))
-FRONTEND_ORIGIN = os.environ.get('FRONTEND_ORIGIN', 'http://localhost:5500')
-FRONTEND_ORIGINS = list(dict.fromkeys([
+FRONTEND_ORIGIN = os.environ.get('FRONTEND_ORIGIN', 'https://frio-agro-online.netlify.app').strip().rstrip('/')
+CORS_ALLOWED_ORIGINS = list(dict.fromkeys([
     FRONTEND_ORIGIN,
+    'https://frio-agro-online.netlify.app',
     'http://localhost:5500',
     'http://127.0.0.1:5500',
     'http://[::1]:5500',
 ]))
-CSRF_TRUSTED_ORIGINS = FRONTEND_ORIGINS
+CORS_ALLOW_CREDENTIALS = True
+FRONTEND_ORIGINS = CORS_ALLOWED_ORIGINS
+CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
 SESSION_COOKIE_HTTPONLY = True
-SESSION_COOKIE_SAMESITE = 'Lax'
+SESSION_COOKIE_SAMESITE = 'None' if not DEBUG else 'Lax'
+CSRF_COOKIE_SAMESITE = 'None' if not DEBUG else 'Lax'
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 
