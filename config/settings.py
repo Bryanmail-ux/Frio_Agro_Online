@@ -39,7 +39,9 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'local-development-only-change-
 DEBUG = os.environ.get('DJANGO_DEBUG', 'true').lower() == 'true'
 if not DEBUG and not os.environ.get('DJANGO_SECRET_KEY'):
     raise RuntimeError('Configura DJANGO_SECRET_KEY antes de desactivar DEBUG.')
-ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,testserver','frio-agro-online.onrender.com').split(',')
+_required_hosts = ['localhost', '127.0.0.1', 'testserver', 'frio-agro-online.onrender.com']
+_configured_hosts = [host.strip() for host in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if host.strip()]
+ALLOWED_HOSTS = list(dict.fromkeys(_required_hosts + _configured_hosts))
 FRONTEND_ORIGIN = os.environ.get('FRONTEND_ORIGIN', 'http://localhost:5500')
 FRONTEND_ORIGINS = list(dict.fromkeys([
     FRONTEND_ORIGIN,
