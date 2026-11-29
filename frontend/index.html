@@ -11,6 +11,16 @@
   <link rel="stylesheet" href="css/modules.css?v=ui-v4">
   <link rel="stylesheet" href="css/notifications.css?v=ui-v4">
   <link rel="stylesheet" href="css/theme.css?v=ui-v7">
+  <script>
+    const frontendHost = window.location.hostname;
+    const localHosts = ['localhost', '127.0.0.1', '::1', '[::1]'];
+    const apiHost = frontendHost.includes(':')
+      ? `[${frontendHost.replace(/^\[|\]$/g, '')}]`
+      : frontendHost;
+    window.FYAG_API_BASE = localHosts.includes(frontendHost)
+      ? `http://${apiHost}:8000/api`
+      : 'https://frio-agro-online.onrender.com/api';
+  </script>
   <script src="js/config.js"></script>
   <script src="js/sidebar.js?v=ui-v5" defer></script>
   <script src="js/dashboard.js?v=ui-v6" defer></script>
