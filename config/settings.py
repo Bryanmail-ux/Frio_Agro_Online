@@ -36,7 +36,11 @@ if DATABASE_MODE not in ('sqlite', 'supabase'):
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'local-development-only-change-before-deploy')
-DEBUG = os.environ.get('DJANGO_DEBUG', 'true').lower() == 'true'
+# Render define RENDER=true en sus servicios. Mantener DEBUG activado por defecto
+# en desarrollo local, pero usar cookies de producción en Render si no se indica.
+DEBUG = os.environ.get(
+    'DJANGO_DEBUG', 'false' if os.environ.get('RENDER') else 'true'
+).lower() == 'true'
 if not DEBUG and not os.environ.get('DJANGO_SECRET_KEY'):
     raise RuntimeError('Configura DJANGO_SECRET_KEY antes de desactivar DEBUG.')
 _required_hosts = ['localhost', '127.0.0.1', 'testserver', 'frio-agro-online.onrender.com']
