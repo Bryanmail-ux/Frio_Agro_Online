@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        <div class="card card-custom">
+
+            <div class="card-header bg-primary text-white">
+
+                <h4>
+
+                    Inventario de Clientes
+
+                </h4>
+
+            </div>
+
+            <div class="card-body">
+
+                {% for cliente in clientes %}
+
+                <div class="border-bottom p-2">
+
+                    <h5>
+
+                        {{ cliente.razon_social }}
+
+                    </h5>
+                    <small>
+
+                        {{ cliente.correo }}
+
+                    </small>
+                    <div class="mt-2">
+
+                        <a href="?cliente={{ cliente.id }}" class="btn btn-info btn-sm">
+
+                            Detalles
+
+                        </a>
+
+                        <a href="{% url 'cliente_edit' cliente.id %}" class="btn btn-warning btn-sm">
+
+                            Editar
+
+                        </a>
+
+                        <a href="{% url 'cliente_delete' cliente.id %}" class="btn btn-danger btn-sm">
+
+                            Eliminar
+
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+                {% empty %}
+
+                No hay clientes.
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-8">
+
+        <div class="card card-custom mb-3">
+
+            <div class="card-header bg-warning">
+
+                Detalle Cliente
+
+            </div>
+
+            {% if cliente_seleccionado %}
+
+            <div class="card-body">
+
+                <h4>
+
+                    {{ cliente_seleccionado.razon_social }}
+
+                </h4>
+
+                <hr>
+
+                <p>
+
+                    <strong>RUT:</strong>
+
+                    {{ cliente_seleccionado.rut }}
+
+                </p>
+
+                <p>
+
+                    <strong>Correo:</strong>
+
+                    {{ cliente_seleccionado.correo }}
+
+                </p>
+
+                <p>
+
+                    <strong>Teléfono:</strong>
+
+                    {{ cliente_seleccionado.telefono }}
+
+                </p>
+
+                <p>
+
+                    <strong>Dirección:</strong>
+
+                    {{ cliente_seleccionado.direccion }}
+
+                </p>
+
+                <p>
+
+                    <strong>Representante:</strong>
+
+                    {{ cliente_seleccionado.representante }}
+
+                </p>
+
+                <p>
+
+                    <strong>Cargo del contacto:</strong>
+
+                    {{ cliente_seleccionado.cargo_contacto }}
+
+                </p>
+
+            </div>
+
+            {% else %}
+
+            <div class="card-body">
+
+                Seleccione un cliente para
+                visualizar la información.
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="card card-custom">
+
+            <div class="card-header bg-info text-white">
+
+                Acciones
+
+            </div>
+
+            <div class="card-body">
+
+                <a href="{% url 'cliente_create' %}" class="btn btn-success">
+
+                    Agregar Cliente
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

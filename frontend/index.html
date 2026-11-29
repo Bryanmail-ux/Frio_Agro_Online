@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frío y Agroindustria SpA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/layout.css?v=ui-v5">
+  <link rel="stylesheet" href="css/dashboard.css?v=ui-v4">
+  <link rel="stylesheet" href="css/modules.css?v=ui-v4">
+  <link rel="stylesheet" href="css/notifications.css?v=ui-v4">
+  <link rel="stylesheet" href="css/theme.css?v=ui-v7">
+  <script src="js/config.js"></script>
+  <script src="js/sidebar.js?v=ui-v5" defer></script>
+  <script src="js/dashboard.js?v=ui-v6" defer></script>
+  <script src="js/reports.js?v=ui-v4" defer></script>
+  <script src="js/forms.js?v=comercial-2" defer></script>
+  <script src="js/comercial.js?v=1" defer></script>
+  <script src="js/app.js?v=ui-v6" defer></script>
+  <script src="js/operaciones.js?v=2" defer></script>
+</head>
+<body>
+  <nav class="site-navbar" aria-label="Navegación principal">
+    <div class="site-container navbar-content">
+      <button id="sidebar-toggle" class="btn btn-outline-light sidebar-toggle" type="button" aria-expanded="true" aria-controls="app-sidebar" aria-label="Contraer menú" hidden>
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+      <a id="home" class="site-brand" href="#">Frío y Agroindustria SpA</a>
+      <div class="session-actions">
+        <span id="identity"></span>
+        <div id="alerts-menu" class="alerts-menu" hidden>
+          <button id="alerts-toggle" class="btn btn-outline-light alerts-toggle" type="button" aria-expanded="false" aria-controls="alerts-panel" aria-label="Alertas">
+            <i class="bi bi-bell" aria-hidden="true"></i>
+            <span id="alert-count" class="alert-counter" hidden>0</span>
+          </button>
+          <section id="alerts-panel" class="alerts-panel" hidden aria-label="Alertas internas">
+            <h2 class="h6">Alertas internas</h2>
+            <div id="alert-groups"></div>
+          </section>
+        </div>
+        <div id="user-menu" class="user-menu" hidden>
+          <button id="user-menu-toggle" class="user-menu-toggle" type="button" aria-expanded="false" aria-controls="user-menu-panel" aria-label="Menú de usuario">
+            <span id="user-avatar" class="user-avatar" aria-hidden="true">U</span>
+          </button>
+          <div id="user-menu-panel" class="user-menu-panel" hidden>
+            <button id="account-open" class="user-menu-item" type="button">
+              <i class="bi bi-person-circle" aria-hidden="true"></i>Ver cuenta
+            </button>
+            <button id="logout" class="user-menu-item" type="button">
+              <i class="bi bi-box-arrow-right" aria-hidden="true"></i>Cerrar sesión
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <main class="site-container main-content">
+    <div id="notice" role="status" aria-live="polite"></div>
+    <section id="login-panel" class="card login-card">
+      <div class="login-brand">
+        <img src="img/logo_empresa.png" alt="Logo de Frío y Agroindustria SpA" width="480" height="160">
+      </div>
+      <h1 class="h3">Iniciar sesión</h1>
+      <form id="login-form">
+        <label class="form-label" for="username">Usuario</label>
+        <div class="login-input-wrap mb-3">
+          <i class="bi bi-person" aria-hidden="true"></i>
+          <input id="username" name="username" class="form-control" autocomplete="username" required>
+        </div>
+        <label class="form-label" for="password">Contraseña</label>
+        <div class="login-input-wrap mb-4">
+          <i class="bi bi-lock" aria-hidden="true"></i>
+          <input id="password" name="password" type="password" class="form-control" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary w-100" type="submit">
+          <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Iniciar sesión
+        </button>
+      </form>
+    </section>
+    <section id="workspace" hidden>
+      <div id="app-shell" class="app-shell">
+        <aside id="app-sidebar" class="app-sidebar" aria-label="Menú de módulos">
+          <div class="sidebar-heading">NAVEGACIÓN</div>
+          <nav id="modules" class="sidebar-nav" aria-label="Módulos"></nav>
+        </aside>
+        <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Cerrar menú"></button>
+        <div class="workspace-main">
+          <section id="dashboard" aria-label="Panel de control">
+            <div class="card welcome-card">
+              <img class="welcome-logo" src="img/logo_empresa.png" alt="Logo de Frío y Agroindustria SpA" width="480" height="160">
+              <h1 id="welcome">Bienvenido,</h1>
+              <p id="welcome-details" class="welcome-details" hidden></p>
+            </div>
+            <section id="manager-dashboard" class="manager-dashboard" hidden aria-label="Dashboard de gerencia"></section>
+            <section id="area-dashboard" class="area-dashboard" hidden aria-label="Resumen ejecutivo del área"></section>
+            <div id="role-cards" class="role-grid"></div>
+            <section class="card warehouse-card" aria-labelledby="warehouse-title">
+              <h2 id="warehouse-title">Bodega</h2>
+              <div id="warehouse-actions" class="warehouse-actions"></div>
+            </section>
+            <details id="additional-modules" class="card additional-modules" hidden>
+              <summary>Gestión comercial</summary>
+              <div id="additional-actions" class="warehouse-actions"></div>
+            </details>
+          </section>
+          <section id="account-view" class="account-view" hidden aria-labelledby="account-title">
+            <div class="account-heading">
+              <div class="account-heading-brand">
+                <img class="account-logo" src="img/logo_empresa.png" alt="Logo de Frío y Agroindustria SpA" width="240" height="132">
+                <div>
+                  <p class="account-eyebrow">PERFIL</p>
+                  <h1 id="account-title">Ver cuenta</h1>
+                </div>
+              </div>
+              <button id="account-home" class="btn btn-outline-primary" type="button">
+                <i class="bi bi-house me-2" aria-hidden="true"></i>Inicio
+              </button>
+            </div>
+            <div class="account-profile card">
+              <span id="account-avatar" class="account-avatar" aria-hidden="true">U</span>
+              <div class="account-profile-info">
+                <h2 id="account-name"></h2>
+                <p id="account-username"></p>
+              </div>
+            </div>
+            <div class="account-overview-grid">
+              <article class="card account-area-card">
+                <span class="account-card-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
+                <div>
+                  <p class="account-metric-label">Área</p>
+                  <strong id="account-area"></strong>
+                </div>
+              </article>
+              <article class="card account-area-card">
+                <span class="account-card-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
+                <div>
+                  <p class="account-metric-label">Último acceso</p>
+                  <strong id="account-last-login"></strong>
+                </div>
+              </article>
+            </div>
+            <section class="account-summary-section" aria-labelledby="account-summary-title">
+              <h2 id="account-summary-title">Resumen de área</h2>
+              <div id="account-summary" class="account-summary-grid"></div>
+            </section>
+            <button id="account-logout" class="btn btn-outline-danger account-logout" type="button">
+              <i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Cerrar sesión
+            </button>
+          </section>
+          <section id="module-view" hidden>
+            <div class="module-navigation">
+              <button id="back" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Volver al panel</button>
+            </div>
+            <div class="card records-card">
+              <div class="records-heading">
+                <h1 class="h3" id="section-title">Selecciona un módulo</h1>
+                <button id="new" class="btn btn-success" hidden>Nuevo registro</button>
+              </div>
+              <div id="records" class="table-responsive mt-3"></div>
+            </div>
+            <section id="editor" class="card editor-card" hidden>
+              <h2 class="h4" id="editor-title"></h2>
+              <form id="edit-form"></form>
+            </section>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  <div id="global-loading" class="global-loading" hidden aria-hidden="true">
+    <div class="loading-card" role="status">
+      <span class="spinner-border text-primary" aria-hidden="true"></span>
+      <span>Cargando...</span>
+    </div>
+  </div>
+</body>
+</html>
